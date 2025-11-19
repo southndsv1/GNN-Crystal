@@ -1,0 +1,107 @@
+# Training configuration for GNN crystal structure models
+
+# Data
+data:
+  materials_project_api_key: ${MP_API_KEY}  # Set as environment variable
+  num_structures: 10000
+  max_sites: 50
+  e_above_hull_max: 0.1
+  save_dir: data/materials_project
+  processed_dir: data/processed
+
+# Graph construction
+graph:
+  radius: 8.0
+  max_neighbors: 12
+  use_voronoi: false
+  use_periodic: true
+
+# Model - Property Predictor
+predictor:
+  model_type: cgcnn  # cgcnn, gat, multi
+  node_dim: 16
+  edge_dim: 3
+  hidden_dim: 128
+  num_conv_layers: 4
+  num_fc_layers: 2
+  pooling: attention  # mean, sum, max, set2set, attention
+  dropout: 0.1
+  property_names:
+    - formation_energy_per_atom
+    - band_gap
+    - density
+    - bulk_modulus
+
+# Model - VAE Generator
+vae:
+  node_dim: 16
+  edge_dim: 3
+  hidden_dim: 128
+  latent_dim: 64
+  condition_dim: 4
+  max_nodes: 50
+  num_conv_layers: 4
+  beta: 1.0  # KL divergence weight
+  lambda_prop: 1.0  # Property prediction weight
+
+# Model - Diffusion Generator
+diffusion:
+  node_dim: 16
+  edge_dim: 3
+  hidden_dim: 128
+  condition_dim: 4
+  num_layers: 6
+  time_dim: 64
+  num_diffusion_steps: 1000
+  beta_schedule: cosine  # linear, cosine
+
+# Training
+training:
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  num_epochs: 100
+  device: cuda
+  num_workers: 4
+
+  # Learning rate scheduler
+  scheduler:
+    type: reduce_on_plateau
+    factor: 0.5
+    patience: 10
+    min_lr: 0.00001
+
+  # Early stopping
+  early_stopping:
+    patience: 20
+    min_delta: 0.001
+
+# Validation
+validation:
+  min_distance: 0.5  # Minimum interatomic distance (Angstroms)
+  max_distance: 5.0  # Maximum bond distance
+  check_symmetry: true
+  similarity_threshold: 0.1
+
+# Generation
+generation:
+  num_samples: 100
+  top_k: 10
+  validate: true
+  check_novelty: true
+
+# Paths
+paths:
+  models_dir: models
+  results_dir: results
+  logs_dir: logs
+
+# Logging
+logging:
+  use_wandb: false
+  wandb_project: gnn-crystal-generation
+  log_interval: 10
+  save_interval: 10
+
+# Reproducibility
+seed: 42
