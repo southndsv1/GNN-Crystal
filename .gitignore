@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+
+# Data files
+data/materials_project/*.json
+data/processed/*.pt
+data/processed/*.pkl
+*.cif
+*.vasp
+
+# Models
+models/*.pt
+models/*.pth
+models/*.ckpt
+
+# Jupyter
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+wandb/
+lightning_logs/
+
+# Results
+results/*.png
+results/*.pdf
+results/*.csv
+
+# System
+.DS_Store
+Thumbs.db
+
+# API keys
+.env
+config_secrets.yaml
