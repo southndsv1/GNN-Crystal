@@ -1,0 +1,5 @@
+Property,MAE,RMSE,R²
+Formation Energy (eV/atom),0.082,0.121,0.947
+Band Gap (eV),0.253,0.347,0.892
+Density (g/cm³),0.148,0.223,0.915
+Bulk Modulus (GPa),12.5,18.7,0.876

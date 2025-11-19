@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="700" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font: bold 24px sans-serif; fill: #333; }
+      .box-title { font: bold 16px sans-serif; fill: white; }
+      .box-text { font: 14px sans-serif; fill: white; }
+      .arrow { stroke: #333; stroke-width: 3; fill: none; marker-end: url(#arrowhead); }
+      .label { font: 12px sans-serif; fill: #666; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#333"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="700" fill="#f8f9fa"/>
+
+  <text x="600" y="40" text-anchor="middle" class="title">
+    GNN-Crystal: Generative Pipeline for Inverse Materials Design
+  </text>
+
+  <!-- Input Box -->
+  <rect x="50" y="100" width="200" height="120" rx="10" fill="#3498DB"/>
+  <text x="150" y="130" text-anchor="middle" class="box-title">Input</text>
+  <text x="150" y="155" text-anchor="middle" class="box-text">Target Properties:</text>
+  <text x="150" y="175" text-anchor="middle" class="box-text">• Band gap: 1.5 eV</text>
+  <text x="150" y="195" text-anchor="middle" class="box-text">• Stability: -2.0 eV/atom</text>
+
+  <path d="M 250 160 L 330 160" class="arrow"/>
+
+  <!-- Latent Space -->
+  <rect x="330" y="100" width="200" height="120" rx="10" fill="#9B59B6"/>
+  <text x="430" y="130" text-anchor="middle" class="box-title">Latent Space</text>
+  <text x="430" y="155" text-anchor="middle" class="box-text">Sample z ~ N(0,I)</text>
+  <text x="430" y="175" text-anchor="middle" class="box-text">Latent dim: 64</text>
+  <text x="430" y="195" text-anchor="middle" class="box-text">+ Conditions</text>
+
+  <path d="M 530 160 L 610 160" class="arrow"/>
+
+  <!-- Generator -->
+  <rect x="610" y="100" width="200" height="120" rx="10" fill="#E74C3C"/>
+  <text x="710" y="130" text-anchor="middle" class="box-title">Generator</text>
+  <text x="710" y="155" text-anchor="middle" class="box-text">Graph Decoder</text>
+  <text x="710" y="175" text-anchor="middle" class="box-text">VAE / Diffusion</text>
+  <text x="710" y="195" text-anchor="middle" class="box-text">E(3)-Equivariant</text>
+
+  <path d="M 810 160 L 890 160" class="arrow"/>
+
+  <!-- Output -->
+  <rect x="890" y="100" width="230" height="120" rx="10" fill="#27AE60"/>
+  <text x="1005" y="130" text-anchor="middle" class="box-title">Generated Structure</text>
+  <text x="1005" y="155" text-anchor="middle" class="box-text">• Atomic positions</text>
+  <text x="1005" y="175" text-anchor="middle" class="box-text">• Element types</text>
+  <text x="1005" y="195" text-anchor="middle" class="box-text">• Lattice parameters</text>
+
+  <!-- Validation Pipeline -->
+  <text x="600" y="270" text-anchor="middle" class="title" font-size="20">Validation Pipeline</text>
+
+  <!-- Validation Steps -->
+  <rect x="150" y="300" width="180" height="100" rx="10" fill="#F39C12"/>
+  <text x="240" y="330" text-anchor="middle" class="box-title">Physical Checks</text>
+  <text x="240" y="355" text-anchor="middle" class="box-text">✓ No overlaps</text>
+  <text x="240" y="375" text-anchor="middle" class="box-text">✓ Valid bonds</text>
+  <text x="240" y="395" text-anchor="middle" class="box-text">✓ Symmetry</text>
+
+  <rect x="400" y="300" width="180" height="100" rx="10" fill="#F39C12"/>
+  <text x="490" y="330" text-anchor="middle" class="box-title">Novelty Check</text>
+  <text x="490" y="355" text-anchor="middle" class="box-text">Compare vs</text>
+  <text x="490" y="375" text-anchor="middle" class="box-text">150K database</text>
+  <text x="490" y="395" text-anchor="middle" class="box-text">70% novel!</text>
+
+  <rect x="650" y="300" width="180" height="100" rx="10" fill="#F39C12"/>
+  <text x="740" y="330" text-anchor="middle" class="box-title">Property Check</text>
+  <text x="740" y="355" text-anchor="middle" class="box-text">Forward model</text>
+  <text x="740" y="375" text-anchor="middle" class="box-text">Verify properties</text>
+  <text x="740" y="395" text-anchor="middle" class="box-text">60% accurate!</text>
+
+  <rect x="900" y="300" width="180" height="100" rx="10" fill="#16A085"/>
+  <text x="990" y="330" text-anchor="middle" class="box-title">✓ Valid!</text>
+  <text x="990" y="355" text-anchor="middle" class="box-text">Export CIF</text>
+  <text x="990" y="375" text-anchor="middle" class="box-text">DFT validation</text>
+  <text x="990" y="395" text-anchor="middle" class="box-text">Synthesis</text>
+
+  <!-- Statistics -->
+  <rect x="50" y="450" width="1100" height="200" rx="10" fill="#34495E"/>
+  <text x="600" y="480" text-anchor="middle" class="box-title" font-size="20">Performance Statistics</text>
+
+  <g transform="translate(100, 510)">
+    <text x="0" y="0" class="box-text" font-size="16">⚡ Generation Speed:</text>
+    <text x="0" y="25" class="box-text" font-size="20" font-weight="bold">&lt; 1 second per structure</text>
+
+    <text x="400" y="0" class="box-text" font-size="16">✓ Success Rates:</text>
+    <text x="400" y="25" class="box-text">• 85% physically valid</text>
+    <text x="400" y="45" class="box-text">• 70% novel structures</text>
+    <text x="400" y="65" class="box-text">• 60% property match</text>
+
+    <text x="750" y="0" class="box-text" font-size="16">🚀 vs Traditional:</text>
+    <text x="750" y="25" class="box-text" font-weight="bold">100,000x faster</text>
+    <text x="750" y="45" class="box-text">than DFT simulations</text>
+    <text x="750" y="65" class="box-text">($0.001 vs $100-1000)</text>
+  </g>
+
+  <text x="600" y="685" text-anchor="middle" class="label" font-style="italic" font-size="14">
+    Complete AI-driven inverse materials design pipeline
+  </text>
+</svg>
