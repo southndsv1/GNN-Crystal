@@ -32,6 +32,9 @@ data/processed/*.pkl
 *.cif
 *.vasp
 
+# But keep demo CIF files
+!results/demo_structures/*.cif
+
 # Models
 models/*.pt
 models/*.pth
@@ -57,6 +60,9 @@ lightning_logs/
 results/*.png
 results/*.pdf
 results/*.csv
+
+# But keep demo results
+!results/performance_metrics.csv
 
 # System
 .DS_Store
